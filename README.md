@@ -176,7 +176,7 @@ python3 -m unittest discover -s tests -v
 2. **Optional repository settings:** Add `GEMINI_API_KEY` as a repo secret (for LLM graph reasoning) and set repo variable `TRIAGE_POST=1` when you are ready to post comments, labels, and reviewer/assignee assignments.
 
 Three workflows are included under `.github/workflows/`:
-- **[triage.yml](file:///Users/bhaveshbhatt/Downloads/triage/.github/workflows/triage.yml):** Triggers on `issues`, `pull_request_target`, and maintainer `/triage accept|reject` `issue_comment` events. Checks out the `.rl` database from the `triage-store` branch, runs triage, uploads run transcripts (`runs/`), and updates `triage-store`.
+- **[triage.yml](file:///Users/bhaveshbhatt/Downloads/triage/.github/workflows/triage.yml):** Triggers on `issues`, `pull_request`, and maintainer `/triage accept|reject` `issue_comment` events. Checks out the `.rl` database from the `triage-store` branch, runs triage, uploads run transcripts (`runs/`), and updates `triage-store`.
 - **[refresh.yml](file:///Users/bhaveshbhatt/Downloads/triage/.github/workflows/refresh.yml):** Daily cron job (`17 3 * * *`) refreshing the graph from GitHub.
 - **[ci.yml](file:///Users/bhaveshbhatt/Downloads/triage/.github/workflows/ci.yml):** Runs `relate` smoke checks, [scripts/spike.py](file:///Users/bhaveshbhatt/Downloads/triage/scripts/spike.py), `demo`, `demo-pr`, and `eval`.
 
